@@ -1376,7 +1376,6 @@ def run_part1_exact_proof(delta_0: Fraction = Fraction(1, 10)):
                 "L-B12": {"param": "delta^2=tau*F^3, (tau,F) in [0,1/2]x[0,1/10]", "count": len(boxes_lb12), "boxes": boxes_lb12},
             },
             "total_boxes": total_boxes,
-            "elapsed_s": round(elapsed, 3),
             "verified": True,
         }
         out_path = out_dir / "part1_certificate.json"

@@ -88,6 +88,17 @@ published on [Hexagon](https://hexagonmath.org/):
   - `post_seth_attention_spread_barrier` — [hexagon:2612.01007](https://hexagonmath.org/abs/2612.01007)
   - `spectral_wegner_3_over_sqrt2` — [hexagon:2612.01191](https://hexagonmath.org/abs/2612.01191)
 
+## Python reproduction environment
+
+Python analysis scripts use a pinned environment (Python 3.12+) described in
+[`requirements.txt`](requirements.txt):
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+Scripts that only use the Python standard library remain dependency-free.
+
 ## License
 
 MIT License unless noted otherwise in an individual subdirectory. See [LICENSE](LICENSE).

@@ -1,0 +1,47 @@
+Pinned upstream 0cd09ee741e400dbb8fa2f08b53485259d3eca32 | primal_dual_clifford_t/lean/pdc-primal-gf-extensions
+Command: lake comparator --paranoid
+Resolving dependencies
+Building Challenge
+⚠ [512/513] Built Challenge (4.0s)
+warning: src/../Challenge.lean: imports `Mathlib.Data.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/../Challenge.lean:71:8: declaration uses `sorry`
+warning: src/../Challenge.lean:76:8: declaration uses `sorry`
+Build completed successfully (513 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PdcPrimalGFExt.gf2p9_primal_upper_bound, PdcPrimalGFExt.gf2p10_primal_upper_bound, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Main
+⚠ [9047/9053] Built Lemmas.Defs (2.5s)
+warning: src/Lemmas/Defs.lean: imports `Mathlib.Data.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9048/9053] Built Lemmas.FastCheck (2.6s)
+✔ [9049/9053] Built Lemmas.WitnessGF9 (19s)
+✔ [9050/9053] Built Lemmas.WitnessGF10 (26s)
+✔ [9051/9053] Built Main (2.2s)
+⚠ [9052/9053] Built Statements (348s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9053 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PdcPrimalGFExt.gf2p9_primal_upper_bound, PdcPrimalGFExt.gf2p10_primal_upper_bound, Classical.choice, Quot.sound, propext, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Main
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Lemmas.WitnessGF10.0.PdcPrimalGFExt.gf2p10_b_0._proof_1_1: lean4lean took 9344
+[anonymous]:thmDecl _private.Lemmas.WitnessGF10.0.PdcPrimalGFExt.gf2p10_b_10._proof_1_1: lean4lean took 2762
+[anonymous]:thmDecl _private.Lemmas.WitnessGF9.0.PdcPrimalGFExt.gf2p9_b_0._proof_1_1: lean4lean took 5939
+[anonymous]:thmDecl _private.Lemmas.WitnessGF9.0.PdcPrimalGFExt.gf2p9_b_9._proof_1_1: lean4lean took 1918
+[anonymous]:thmDecl _private.Lemmas.WitnessGF10.0.PdcPrimalGFExt.gf2p10_b_20._proof_1_1: lean4lean took 1716
+[anonymous]:thmDecl _private.Lemmas.WitnessGF10.0.PdcPrimalGFExt.gf2p10_pairs_ok._proof_1_1: lean4lean took 1433
+checked 1945 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 1948 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1948 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

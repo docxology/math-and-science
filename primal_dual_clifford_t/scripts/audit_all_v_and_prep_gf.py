@@ -2,6 +2,7 @@
 isomorphism mapping of valid K_gf2p{6..10}.npy onto DeepMind gf_2pow{6..10}_mult_comp1."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -14,6 +15,46 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase_poly import signature_tensor_from_parity, f2_rank
 from prep_wave3_gf import find_gl_isomorphism, generate_tensor_symmetries
+
+# Pinned VarTodd revision and SHA-256 digests for every external V-branch input.
+VARTODD_COMMIT = "409788270f9b46fe8deb95fb849d5ee5e4073d51"
+VARTODD_BASE_URL = (
+    f"https://raw.githubusercontent.com/DanilkaFish/VarTodd/{VARTODD_COMMIT}"
+    "/data/init_npy/gf_mult_Vandaele_wo_ancilla"
+)
+V_FILE_SHA256 = {
+    3: "d4923998093f54e25efdb2de5fb96d5c0744ff3bb89a8abce1554068cd9842a9",
+    4: "005c53b5b67cee42674e398fb9fbf7fa32e026354cfa569da7e947310119659c",
+    5: "ff67398cb21b258962e6a117a33965bd7692cb3bfea46dcfa8b0354a4fbca34e",
+    6: "45b8f5a2ceaa11f855964d72ef5799ef7b175af9710a1d2d264853513af01281",
+    7: "2dbde5effc397cd9e9d7f22aee594bb45f9383d46aa6b5bac8459c629e635123",
+    8: "8442c5809b0f28cb4b1a7214f14abe40a74119b341ecc50ed55e0c8b9e9026c0",
+    9: "1b60593e9e3edbe59e60335e93c88707f24b11cb5073f1f7c289cff653780968",
+    10: "552adaeab76e48550a02162474e94ef139c624481403df599c3d3eaa3d6b042f",
+}
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _load_v_input(k: int, fname: str) -> np.ndarray:
+    dest = AUDIT_DIR / f"V_gf2p{k}.npy"
+    expected = V_FILE_SHA256[k]
+    if not dest.exists():
+        url = f"{VARTODD_BASE_URL}/{fname}"
+        urllib.request.urlretrieve(url, dest)
+    actual = _sha256(dest)
+    if actual != expected:
+        raise SystemExit(
+            f"SHA-256 mismatch for {dest}: expected {expected}, got {actual}. "
+            "Refusing to run the audit against an unpinned input."
+        )
+    return np.load(dest)
 
 AUDIT_DIR = ROOT / "benchmarks" / "vartodd_audit"
 AUDIT_DIR.mkdir(parents=True, exist_ok=True)
@@ -34,11 +75,7 @@ v_files = [
 print("=== COMPREHENSIVE LAYER 3 AUDIT: VarTodd V-branch vs K-branch vs ATQ (k = 3..10) ===")
 audit_rows = []
 for k, fname in v_files:
-    dest = AUDIT_DIR / f"V_gf2p{k}.npy"
-    if not dest.exists():
-        url = f"https://raw.githubusercontent.com/DanilkaFish/VarTodd/main/data/init_npy/gf_mult_Vandaele_wo_ancilla/{fname}"
-        urllib.request.urlretrieve(url, dest)
-    Pv = np.load(dest)
+    Pv = _load_v_input(k, fname)
     Pv = Pv.astype(np.uint8) if Pv.shape[0] < Pv.shape[1] else Pv.T.astype(np.uint8)
     Sv = signature_tensor_from_parity(Pv)
     T = Sv[0:k, k:2*k, 2*k:3*k]

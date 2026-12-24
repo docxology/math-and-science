@@ -65,7 +65,7 @@ def fmt_ceil_sci(x: Fraction, sig_figs: int = 2) -> str:
     return f"{mant:.{sig_figs - 1}f}e{exp:+03d}"
 
 
-def solve_roll_witness_pt(qf: float, rf: float, N: int, bits_a: int = 53, bits_A: int = 36):
+def solve_roll_witness_pt(qf: float, rf: float, N: int, bits_a: int = 32, bits_A: int = 24):
     """Untrusted float64 Newton witness generator for a point (q, r)."""
     rc = (1.0 - qf * qf) ** 2
     delta = math.sqrt(max(1e-12, rf - rc))
@@ -119,7 +119,7 @@ def solve_roll_witness_pt(qf: float, rf: float, N: int, bits_a: int = 53, bits_A
     return a0_q, A_N_q, a
 
 
-def solve_bloch_witness_pt(qf: float, rf: float, sf: float, a_f: np.ndarray, M: int, bits_p: int = 53, bits_A: int = 36):
+def solve_bloch_witness_pt(qf: float, rf: float, sf: float, a_f: np.ndarray, M: int, bits_p: int = 32, bits_A: int = 24):
     """Untrusted float64 Bloch eigenpair witness generator (uses Schur complement near onset!)."""
     N = len(a_f)
     dim_p = 2 * M + 1

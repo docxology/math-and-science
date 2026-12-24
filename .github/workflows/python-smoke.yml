@@ -1,0 +1,33 @@
+name: Python smoke checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned environment
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Import analysis dependencies
+        run: python -c "import numpy, scipy, emcee, astropy, matplotlib, pyarrow, PIL, pyzx"
+      - name: Compile all Python scripts
+        run: python -m compileall -q .
+      - name: Run stdlib-only exact checkers
+        run: |
+          python3 exceptional_instanton_symbols/supplementary_checks.py
+          python3 f4_instanton_elliptic_complex/supplementary_checks.py
+      - name: Verify recorded digests and relative links
+        run: |
+          (cd nikolaevskiy_steady_roll_instability && sha256sum -c SHA256SUMS.txt)
+          python3 scripts/check_relative_links.py

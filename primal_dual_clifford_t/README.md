@@ -84,7 +84,8 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 cd lean/pdc-dual-parametric-gf2k
 lake exe cache get && lake build && lake comparator --paranoid
 
-# 2. Verify all grounded QASM circuits + adversarial negative tests (requires numpy, pyzx)
+# 2. Verify all grounded QASM circuits + adversarial negative tests
+#    (python3 -m pip install -r ../requirements.txt; needs numpy, pyzx)
 python scripts/test_pipeline.py
 
 # 3. Reproduce the 8/8 V-branch vs. K-branch finite-field audit (k = 3..10)

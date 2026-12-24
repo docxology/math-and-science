@@ -85,9 +85,10 @@ lake comparator --paranoid
 
 ### 3. Re-run finite checks, regenerate Figure 1, and compile the LaTeX manuscript
 
-From the result-directory root:
+From the result-directory root (install the pinned environment in [`../requirements.txt`](../requirements.txt) first):
 
 ```bash
-uv run --with matplotlib --with numpy python3 make_hero.py
+python3 -m pip install -r ../requirements.txt
+python3 make_hero.py
 tectonic paper.tex
 ```

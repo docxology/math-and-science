@@ -1,0 +1,200 @@
+{
+  "upstream_revision": "0cd09ee741e400dbb8fa2f08b53485259d3eca32",
+  "command": [
+    "lake",
+    "comparator",
+    "--paranoid"
+  ],
+  "environment": [
+    "Lean (version 4.35.0, aarch64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+    "bubblewrap 0.12.0",
+    "Linux 6.12.118+deb13-cloud-arm64 aarch64",
+    "bubblewrap: ordinary-user unshare-all passed"
+  ],
+  "linux_release_asset": "lean-4.35.0-linux_aarch64.tar.zst",
+  "linux_release_asset_sha256": "c8f0f8a3920e839718b1343e6781fd80a3e9b1024fbcd7078eb30f54e806b028",
+  "tool_sha256": {
+    "lean": "72d674b469a5732f69b4d6408c215040c227cc25b4c6b7c7826c16fe19e088b3",
+    "lake": "3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e",
+    "leanexport": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+    "leanchecker": "525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c",
+    "leanchecker-paranoid": "75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "nanoda_bin": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "con-leche": "1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f",
+    "con-ron": "dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8"
+  },
+  "dependency_commits": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "runs": {
+    "pdc-dual-beyond-iso": {
+      "tracked_files_verified": 11,
+      "challenge_sha256": "e1fda1ac4c135846b0ea2d99455e1ed8210499adbf60fc1063fa619314494488",
+      "main_sha256": "b3f2f419c1979e35892a96c018eb86fb5143f5de4029b34f84cd0bd0483c9018",
+      "config_sha256": "f0a2a39d2ea5ac01b7fe2517a8899a1a4211547bffd94a41f928c88ffe54e9a0",
+      "lake_manifest_sha256": "dd82b55ab85491a28e9f56d5191f0cbfe329ccbd90acc62f286ad2cdbe50439b",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-beyond-iso",
+      "theorem_names": [
+        "gf2p4_beyond_isotropy_lower_bound",
+        "gf2p5_beyond_isotropy_lower_bound"
+      ],
+      "log": "pdc-dual-beyond-iso/comparator-paranoid.log",
+      "log_sha256": "23c166adb8ab2cae43569e6aeb4178b5f47ec7aeff6394abe212d79e495a5bb2",
+      "exit": 0,
+      "elapsed_seconds": 445.9,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "pdc-dual-parametric-gf2k": {
+      "tracked_files_verified": 11,
+      "challenge_sha256": "31f3c6661646ced37f3150ffdaeb8d170d67e5cf95a4333763509b1a7df90295",
+      "main_sha256": "414bd4e4daa239fb81bd861d02b2a3a92889c605647b57753deb02fa027d804b",
+      "config_sha256": "3ee12e42d0282ccd05e6f419b2525ac7b3353495ab7ededd2d813a1925de02aa",
+      "lake_manifest_sha256": "59b2f9ae1db0d080a4af6152249a8abfcdbd4924328de397311d75d3f793c07b",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-parametric-gf2k",
+      "theorem_names": [
+        "PdcParametricGF.gf2k_universal_seven_k_lower_bound",
+        "PdcParametricGF.gf2k_universal_seven_k_plus_one_ge16",
+        "PdcParametricGF.gf2p2_beyond_iso",
+        "PdcParametricGF.gf2p3_beyond_iso",
+        "PdcParametricGF.gf2p4_beyond_iso",
+        "PdcParametricGF.gf2p5_beyond_iso",
+        "PdcParametricGF.gf2p6_beyond_iso"
+      ],
+      "log": "pdc-dual-parametric-gf2k/comparator-paranoid.log",
+      "log_sha256": "b6eb94c5734f86333dd94f97137ca30c1d8dd2cf3f3cd55fa334a2cd8f9d9d58",
+      "exit": 0,
+      "elapsed_seconds": 522.0,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "pdc-dual-starter6": {
+      "tracked_files_verified": 13,
+      "challenge_sha256": "ace398924104dc58f70a62adf4c05250a9a93f1d5d2e04a3c0d2988ab5e6a55c",
+      "main_sha256": "edc28e6e45a1c65302160e656451ad56f43a1f1b8f4facdf24cc8db92e1f7882",
+      "config_sha256": "075b9871441531b200729bc14a4fa855c502d5d87edf5f8eb8ad06fca1e18b7a",
+      "lake_manifest_sha256": "e717dddc4bb33ca57ee44b123c1fab0a4e1b9a149d6431e69b9267f4013f65ab",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-starter6",
+      "theorem_names": [
+        "mod5_4_lower_bound",
+        "tof_4_lower_bound",
+        "gf2p4_lower_bound",
+        "gf2p5_lower_bound",
+        "ham15_low_lower_bound",
+        "qcla_adder_10_lower_bound"
+      ],
+      "log": "pdc-dual-starter6/comparator-paranoid.log",
+      "log_sha256": "3b5604b06e61a1ca31079ac7d12640fe2f9c8c0dc34344ab3f6d89e5dd9c7170",
+      "exit": 0,
+      "elapsed_seconds": 163.2,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "pdc-dual-world-records": {
+      "tracked_files_verified": 12,
+      "challenge_sha256": "f566b8829ca7b27952fece126248101c76f6a19b32627f05b347724b5c16fd5b",
+      "main_sha256": "0eb73b68b0d44ab1187dcb96721a97eda724104d594b86d3dcea4936aefd576e",
+      "config_sha256": "c949fdfbbe8df00a0ed75b31c141372e63b77c4dc0a845153481f4fb52830483",
+      "lake_manifest_sha256": "f35d9572df61debeb5a491f70c26b0bba5c9f95174351bc854411d07d40e06be",
+      "workspace": "primal_dual_clifford_t/lean/pdc-dual-world-records",
+      "theorem_names": [
+        "PdcDualRecords.hamming_15_high_block8_lower_bound",
+        "PdcDualRecords.qcla_mod_7_block2_lower_bound"
+      ],
+      "log": "pdc-dual-world-records/comparator-paranoid.log",
+      "log_sha256": "b1f2e38efa0fe59c8b91a9dea919b28fa098b8e2a7d68d9dd8b159382240da46",
+      "exit": 0,
+      "elapsed_seconds": 3426.3,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "pdc-primal-gf-extensions": {
+      "tracked_files_verified": 12,
+      "challenge_sha256": "ef37ef5e790461ae5deb167ace49d442fb557d6a980565d0bbd43e393b911410",
+      "main_sha256": "5e1c644d169eb089e8bac124dea49597f0339510233beb18ef85d70f09c08657",
+      "config_sha256": "93fbd52fc01c241faa38a8d0a4711567369a42b938ae771666ee8e335321f345",
+      "lake_manifest_sha256": "903aa2ba1237182fefbc2918af4458915c690303fa16dc1a63c6ed3e64b21c09",
+      "workspace": "primal_dual_clifford_t/lean/pdc-primal-gf-extensions",
+      "theorem_names": [
+        "PdcPrimalGFExt.gf2p9_primal_upper_bound",
+        "PdcPrimalGFExt.gf2p10_primal_upper_bound"
+      ],
+      "log": "pdc-primal-gf-extensions/comparator-paranoid.log",
+      "log_sha256": "e28ccc3e01ba22a2dd1d7d80fec6af2e9312595e347d1060a1a01f4ab996ab81",
+      "exit": 0,
+      "elapsed_seconds": 511.8,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "pdc-primal-records": {
+      "tracked_files_verified": 17,
+      "challenge_sha256": "c4deec182a7aee438065219fee56434446297a7393789fe6bd728107fdf28e3a",
+      "main_sha256": "ce115a8889aabd1e2c3c351f9cdb900125cddb1ac48d54e038951c2420c391b0",
+      "config_sha256": "7d6b2bdf13077601663192f37e5291d9762fe32b15dc42a10ffa96d4e6973285",
+      "lake_manifest_sha256": "02c80be3da2b318a29a9a6fa4dc2455dc093de558db7b28a7fc78f92236cbef3",
+      "workspace": "primal_dual_clifford_t/lean/pdc-primal-records",
+      "theorem_names": [
+        "PdcPrimal.mod5_4_upper_bound",
+        "PdcPrimal.tof_4_upper_bound",
+        "PdcPrimal.gf2p4_mult_upper_bound",
+        "PdcPrimal.gf2p5_mult_upper_bound",
+        "PdcPrimal.ham15_low_upper_bound",
+        "PdcPrimal.qcla_adder_10_upper_bound",
+        "PdcPrimal.hamming_15_high_block8_upper_bound",
+        "PdcPrimal.qcla_mod_7_block2_upper_bound"
+      ],
+      "log": "pdc-primal-records/comparator-paranoid.log",
+      "log_sha256": "0ce170c0ced96213f7648f63855f6ba7b222f384ca7e9a6d959acdd9136a327a",
+      "exit": 0,
+      "elapsed_seconds": 1006.0,
+      "distinct_checkers_accepted": [
+        "nanoda",
+        "Lean paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    }
+  }
+}
