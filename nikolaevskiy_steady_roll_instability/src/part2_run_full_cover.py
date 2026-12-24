@@ -81,7 +81,6 @@ def cover_strip(args: tuple[int, str, str]) -> dict:
         stack.append((q0, q1, r_pts[k - 1], r_pts[k], 0))
 
     certified: list[dict] = []
-    t0 = time.monotonic()
     while stack:
         qa, qb, ra, rb, depth = stack.pop()
         # Use M=6 when rb <= 0.14 (faster!) else M=8; N=10 everywhere (fast & Z1_tail < 0.01!)
@@ -124,12 +123,108 @@ def cover_strip(args: tuple[int, str, str]) -> dict:
         "r_bot": str(r_bot),
         "r_top": str(R_TOP),
         "count": len(certified),
-        "elapsed_s": round(time.monotonic() - t0, 2),
         "boxes": certified,
     }
 
 
 # ── Independent Exact-Q Global Audits (Tiling + Gluing) ──────────────────────
+
+
+def _certify_subbox(qa: Fraction, qb: Fraction, ra: Fraction, rb: Fraction) -> dict:
+    m_try = 6 if rb <= Fraction(14, 100) else 8
+    result = certify_affine_box(qa, qb, ra, rb, N=10, M=m_try, nu=NU)
+    if not result["verified"] and m_try == 6:
+        result = certify_affine_box(qa, qb, ra, rb, N=10, M=8, nu=NU)
+    return result
+
+
+def _split_box(box: dict, strip_idx: int):
+    qa, qb = Fraction(box["q"][0]), Fraction(box["q"][1])
+    ra, rb = Fraction(box["r"][0]), Fraction(box["r"][1])
+    if qb - qa >= rb - ra:
+        mid = (qa + qb) / 2
+        halves = [(qa, mid, ra, rb), (mid, qb, ra, rb)]
+    else:
+        mid = (ra + rb) / 2
+        halves = [(qa, qb, ra, mid), (qa, qb, mid, rb)]
+    parts = [_certify_subbox(*half) for half in halves]
+    if not all(part["verified"] for part in parts):
+        return None
+    for part in parts:
+        part["strip"] = strip_idx
+    return parts
+
+
+def _gluing_ok(box_a: dict, box_b: dict, pts: tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]) -> bool:
+    d_max = max(
+        l1_nu_diff(eval_affine_roll(box_a, *pt), eval_affine_roll(box_b, *pt))
+        for pt in pts
+    )
+    return (
+        d_max + Fraction(box_a["roll_r0"]) < Fraction(box_b["roll_r1"])
+        and d_max + Fraction(box_b["roll_r0"]) < Fraction(box_a["roll_r1"])
+    )
+
+
+def _find_gluing_failures(strips: list[dict]) -> list[tuple[dict, int]]:
+    failures: dict[int, tuple[dict, int]] = {}
+    strips_sorted = sorted(strips, key=lambda s: s["strip"])
+    for st in strips_sorted:
+        bs = st["boxes"]
+        parsed = [(Fraction(b["q"][0]), Fraction(b["q"][1]), Fraction(b["r"][0]), Fraction(b["r"][1])) for b in bs]
+        for i in range(len(bs)):
+            qa1, qb1, ra1, rb1 = parsed[i]
+            for j in range(i + 1, len(bs)):
+                qa2, qb2, ra2, rb2 = parsed[j]
+                failing = False
+                if rb1 == ra2 or rb2 == ra1:
+                    q_ov0, q_ov1 = max(qa1, qa2), min(qb1, qb2)
+                    if q_ov0 < q_ov1:
+                        r_e = rb1 if rb1 == ra2 else rb2
+                        failing = not _gluing_ok(bs[i], bs[j], ((q_ov0, r_e), (q_ov1, r_e)))
+                if not failing and (qb1 == qa2 or qb2 == qa1):
+                    r_ov0, r_ov1 = max(ra1, ra2), min(rb1, rb2)
+                    if r_ov0 < r_ov1:
+                        q_e = qb1 if qb1 == qa2 else qb2
+                        failing = not _gluing_ok(bs[i], bs[j], ((q_e, r_ov0), (q_e, r_ov1)))
+                if failing:
+                    failures[id(bs[i])] = (bs[i], st["strip"])
+                    failures[id(bs[j])] = (bs[j], st["strip"])
+    for idx in range(len(strips_sorted) - 1):
+        bs1 = strips_sorted[idx]["boxes"]
+        bs2 = strips_sorted[idx + 1]["boxes"]
+        q_e = Fraction(strips_sorted[idx]["q"][1])
+        right1 = [b for b in bs1 if Fraction(b["q"][1]) == q_e]
+        left2 = [b for b in bs2 if Fraction(b["q"][0]) == q_e]
+        for b1 in right1:
+            ra1, rb1 = Fraction(b1["r"][0]), Fraction(b1["r"][1])
+            for b2 in left2:
+                ra2, rb2 = Fraction(b2["r"][0]), Fraction(b2["r"][1])
+                r_ov0, r_ov1 = max(ra1, ra2), min(rb1, rb2)
+                if r_ov0 < r_ov1 and not _gluing_ok(b1, b2, ((q_e, r_ov0), (q_e, r_ov1))):
+                    failures[id(b1)] = (b1, strips_sorted[idx]["strip"])
+                    failures[id(b2)] = (b2, strips_sorted[idx + 1]["strip"])
+    return list(failures.values())
+
+
+def _repair_gluing(strips: list[dict], max_rounds: int = 5) -> bool:
+    by_index = {st["strip"]: st for st in strips}
+    for _ in range(max_rounds):
+        failures = _find_gluing_failures(strips)
+        if not failures:
+            return True
+        for box, strip_idx in failures:
+            strip = by_index[strip_idx]
+            if box not in strip["boxes"]:
+                continue
+            parts = _split_box(box, strip_idx)
+            if parts is None:
+                continue
+            pos = strip["boxes"].index(box)
+            strip["boxes"][pos : pos + 1] = parts
+            strip["count"] = len(strip["boxes"])
+    return not _find_gluing_failures(strips)
+
 
 def eval_affine_roll(box: dict, q_pt: Fraction, r_pt: Fraction) -> list[Fraction]:
     q0, q1 = Fraction(box["q"][0]), Fraction(box["q"][1])
@@ -398,8 +493,13 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
         print(f"ABORT: {len(failed)} strips failed!")
         return False
 
+    if not _repair_gluing(strips):
+        print("ABORT: could not repair gluing failures!")
+        return False
+
     elapsed_cover = time.monotonic() - t_start
-    all_boxes = [b for st in strips for b in st["boxes"]]
+    strips_sorted = sorted(strips, key=lambda s: s["strip"])
+    all_boxes = [b for st in strips_sorted for b in st["boxes"]]
     n_real = sum(1 for b in all_boxes if b["is_real"])
     n_pd = sum(1 for b in all_boxes if b["sigma_mode"] == "half_q" and b["is_real"])
     n_cpx = len(all_boxes) - n_real
@@ -427,11 +527,10 @@ def run_full_part2(n_strips: int = 40, workers: int = 40):
         "complex_boxes": n_cpx,
         "min_re_lambda_lb": str(min_re_lb),
         "max_re_lambda_lb": str(max_re_lb),
-        "elapsed_cover_s": round(elapsed_cover, 2),
         "audits": audit,
         "strips": [
             {"strip": st["strip"], "q": st["q"], "r_bot": st["r_bot"], "r_top": st["r_top"], "count": st["count"]}
-            for st in sorted(strips, key=lambda s: s["strip"])
+            for st in strips_sorted
         ],
         "boxes": all_boxes,
         "verified": True,

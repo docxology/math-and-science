@@ -1,0 +1,10 @@
+# Pinned Python reproduction environment (Python >= 3.12).
+# Install with: python3 -m pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+emcee==3.1.6
+astropy==8.0.3
+matplotlib==3.11.2
+pyarrow==27.0.0
+pillow==13.0.0
+pyzx==0.10.9

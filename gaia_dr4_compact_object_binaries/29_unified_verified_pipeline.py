@@ -518,8 +518,8 @@ def run_one_target(task):
                    or not np.isfinite(log_prob(pos[w_i]))):
                 pos[w_i] = p_init + 0.35 * scales * rng_init.normal(size=ndim)
 
+        np.random.seed(seed_ens + 999)
         sampler = emcee.EnsembleSampler(nwalkers, ndim, log_prob)
-        sampler._random = np.random.RandomState(seed_ens + 999)
         state = sampler.run_mcmc(pos, n_warm, progress=False)
 
         w_lp = state.log_prob
@@ -827,8 +827,8 @@ def _run_ti_one_target(args):
         for wi in range(24):
             while not np.isfinite(lp_ti(pos[wi])):
                 pos[wi] = p0 + 0.3 * sc * rng.normal(size=5)
+        np.random.seed(20268000 + 37 * s_idx + (sid % 997))
         smp = emcee.EnsembleSampler(24, 5, lp_ti)
-        smp._random = np.random.RandomState(20268000 + 37 * s_idx + (sid % 997))
         smp.run_mcmc(pos, 3000, progress=False)
         fl = smp.get_chain(discard=800, thin=5, flat=True)
         S = fl[rng.choice(len(fl), size=min(2000, len(fl)), replace=False)]

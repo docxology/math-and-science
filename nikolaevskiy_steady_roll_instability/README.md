@@ -17,8 +17,8 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
    - Real Bloch operator + exact infinite-dimensional $3 \times 3$ Schur complement + rational even/odd similarity exposing the exact $O(t^5)$ off-critical resonance $+576\delta^2\varepsilon\sigma^2$ (giving $\Theta(t^{5/3})$ growth rates along $\delta \sim |\varepsilon| \sim t \to 0^+$).
    - Five exhaustive compact blow-up charts verified across **1,920 exact-$\mathbb{Q}$ boxes** in pure Python stdlib ([`src/part1_exact_q_proof.py`](src/part1_exact_q_proof.py), zero external dependencies, ~19 s).
 2. **Part 2 — Exact-$\mathbb{Q}$ 2D Affine-Center Box Cover ($r_c(q) + 0.01 \le r \le 0.25$, $q \in [0.9, 1.1]$):**
-   - **7,691** exact-$\mathbb{Q}$ certified 2D boxes (`3,160` real period-doubling $\sigma = q/2$, `49` other real sideband, `4,482` complex Hopf–Bloch) using pure stdlib first-order rational Taylor models ([`src/part2_affine_verifier.py`](src/part2_affine_verifier.py)).
-   - Verified by 4 independent exact-$\mathbb{Q}$ global audits: exact rational tiling (0 overlaps, 0 gaps), **17,255** internal shared-edge gluings (max ratio $0.8460 < 1$), **1,515** Part 1 $\leftrightarrow$ Part 2 boundary segments along $\delta = 0.10$ (max ratio $0.9250 < 1$), and quantitative Table 1 cross-check at $(1, 0.25)$ ($a_1 = 2.959981$, $r_0 \le 5.5 \times 10^{-16}$; full $\ell^1_{1.05}$ branch identity with `arXiv:2610.39611` Theorem A established at onset $\delta \to 0^+$ inside Lemma 2.1's uniqueness ball $\bar{B}_{2/5}$).
+   - **7,690** exact-$\mathbb{Q}$ certified 2D boxes (`3,160` real period-doubling $\sigma = q/2$, `49` other real sideband, `4,481` complex Hopf–Bloch) using pure stdlib first-order rational Taylor models ([`src/part2_affine_verifier.py`](src/part2_affine_verifier.py)).
+   - Verified by 4 independent exact-$\mathbb{Q}$ global audits: exact rational tiling (0 overlaps, 0 gaps), **17,249** internal shared-edge gluings (max ratio $0.8460 < 1$), **1,515** Part 1 $\leftrightarrow$ Part 2 boundary segments along $\delta = 0.10$ (max ratio $0.9250 < 1$), and quantitative Table 1 cross-check at $(1, 0.25)$ ($a_1 = 2.959981$, $r_0 \le 2.1 \times 10^{-10}$; full $\ell^1_{1.05}$ branch identity with `arXiv:2610.39611` Theorem A established at onset $\delta \to 0^+$ inside Lemma 2.1's uniqueness ball $\bar{B}_{2/5}$).
 3. **Re-Entrant Near-Onset Period-Doubling Bubble & Extended Regime ([`src/certify_point_witnesses.py`](src/certify_point_witnesses.py)):**
    - Certified discovery of a re-entrant real period-doubling ($\sigma = q/2$) instability bubble below $r = 0.25$ reaching down to $q = 0.9375$ and $r = 0.0032$ at $q = 1$ (peaking at $\Lambda^* \ge 0.172030$ at $(1, 0.04)$ and $\Lambda^* \ge 0.594548$ at $(1.10, 0.14)$), plus 6 extended-regime point certifications ($q \in [0.7, 1.3], r \le 8$), 3 Table 1 checkpoints, and 2 off-critical $O(t^{5/3})$ checkpoints ([`data/point_witnesses_certificate.json`](data/point_witnesses_certificate.json)).
 
@@ -27,7 +27,7 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 | Verification Layer | What Is Established | Artifacts |
 |---|---|---|
 | **Lean 4 (`leanprover/lean4:v4.35.0`, 6/6 `--paranoid`)** | Six core analytic and algebraic theorems in [`lean/Challenge.lean`](lean/Challenge.lean) (`schur_complement_eigenvector`, `real_ivt_instability`, `cubic_routh_hurwitz_quantitative`, `minimum_modulus_zero_existence`, `nikolaevskiy_tail_spectral_gap`, `nikolaevskiy_asymptotic_invariants`), proved in 822 lines across 5 proof modules with zero `sorry` and standard axioms `{propext, Classical.choice, Quot.sound}` only. | [`lean/`](lean/) · [`receipts/comparator-paranoid.log`](receipts/comparator-paranoid.log) |
-| **Zero-dependency exact-$\mathbb{Q}$ Python stdlib checkers** | Complete PDE computer-assisted proof: Lemma 2.1 uniform $\ell^1_{1.05}$ roll contraction, all **1,920** Part 1 blow-up boxes, all **7,691** Part 2 two-dimensional affine-center boxes, all 4 global tiling/gluing audits (`17,255` internal edges + `1,515` Part 1–Part 2 boundary segments), and all **23** Table 3 point witnesses (exact `fractions.Fraction` + verified `math.isqrt`, zero IEEE-754 rounding assumptions; NumPy is used solely for untrusted floating-point witness generation in Part 2 and point witnesses). | [`src/`](src/) · [`data/`](data/) · [`SHA256SUMS.txt`](SHA256SUMS.txt) |
+| **Zero-dependency exact-$\mathbb{Q}$ Python stdlib checkers** | Complete PDE computer-assisted proof: Lemma 2.1 uniform $\ell^1_{1.05}$ roll contraction, all **1,920** Part 1 blow-up boxes, all **7,690** Part 2 two-dimensional affine-center boxes, all 4 global tiling/gluing audits (`17,249` internal edges + `1,515` Part 1–Part 2 boundary segments), and all **23** Table 3 point witnesses (exact `fractions.Fraction` + verified `math.isqrt`, zero IEEE-754 rounding assumptions; NumPy is used solely for untrusted floating-point witness generation in Part 2 and point witnesses). | [`src/`](src/) · [`data/`](data/) · [`SHA256SUMS.txt`](SHA256SUMS.txt) |
 
 *Scope note:* Lean 4 verifies the six abstract analytic/algebraic theorems supporting Part 1, not the full PDE operator or the 9,611-box exact-$\mathbb{Q}$ cover; end-to-end verification of the headline PDE theorem relies on both the Lean 4 layer and the exact-$\mathbb{Q}$ Python stdlib verifiers.
 
@@ -47,7 +47,8 @@ Complete, zero-gap closure of Open Problem #1 (Limitation 1) of Konev, Vyazanits
 # 1. Exact-Q Part 1 verification (pure Python 3.9+ stdlib, ~19 s; run without -O)
 python3 src/part1_exact_q_proof.py
 
-# 2. Exact-Q Part 2 cover + 4 global audits, and all 23 point witnesses (NumPy for witness generation; pure stdlib verifier)
+# 2. Exact-Q Part 2 cover + 4 global audits, and all 23 point witnesses
+#    (Part 2 is pure stdlib; witness generation needs NumPy from ../requirements.txt)
 python3 src/part2_run_full_cover.py
 python3 src/certify_point_witnesses.py
 

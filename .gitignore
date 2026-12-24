@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 *.aux
 *.log
-!**/receipts/*.log
+!**/receipts/**/*.log
 *.out
 *.toc
 *.fls
