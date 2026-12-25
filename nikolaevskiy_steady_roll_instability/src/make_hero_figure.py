@@ -103,7 +103,7 @@ def build_hero_figure():
     ax1.fill_between(q_left, (1 - q_left**2)**2, (1 - q_left**2)**2 + 0.01, color="#FFE082", alpha=0.85, zorder=2)
     ax1.fill_between(q_right, (1 - q_right**2)**2, (1 - q_right**2)**2 + 0.01, color="#A5D6A7", alpha=0.85, zorder=2)
 
-    # Plot ALL 7,691 ACTUAL CERTIFIED EXACT-Q 2D BOXES from part2_certificate.json!
+    # Plot ALL 7,690 ACTUAL CERTIFIED EXACT-Q 2D BOXES from part2_certificate.json!
     rects_pd, rects_real, rects_cpx = [], [], []
     for b in p2["boxes"]:
         q0, q1 = float(Fraction(b["q"][0])), float(Fraction(b["q"][1]))
@@ -151,11 +151,11 @@ def build_hero_figure():
     ax1.set_ylim(0.0, 0.264)
     ax1.set_xlabel(r"Roll wavenumber $q$")
     ax1.set_ylabel(r"Bifurcation parameter $r$")
-    ax1.set_title(r"(a) Certified Instability Phase Diagram ($9{,}611$ Exact-$\mathbb{Q}$ Boxes)", fontweight="bold", pad=7)
+    ax1.set_title(r"(a) Certified Instability Phase Diagram ($9{,}610$ Exact-$\mathbb{Q}$ Boxes)", fontweight="bold", pad=7)
 
     legend_handles = [
         Patch(facecolor="#1565C0", alpha=0.82, label=r"Real PD ($\sigma=q/2$, 3,160 boxes)"),
-        Patch(facecolor="#EF6C00", alpha=0.72, label=r"Complex Hopf-Bloch (4,482 boxes)"),
+        Patch(facecolor="#EF6C00", alpha=0.72, label=r"Complex Hopf-Bloch (4,481 boxes)"),
         Patch(facecolor="#6A1B9A", alpha=0.80, label=r"Real sideband (49 boxes)"),
         Patch(facecolor="#A5D6A7", alpha=0.90, label=r"Part 1 right: IVT (122 boxes)"),
         Patch(facecolor="#FFE082", alpha=0.90, label=r"Part 1 left: Min-Mod / IVT (1,798 boxes)"),

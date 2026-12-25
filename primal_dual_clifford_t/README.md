@@ -80,9 +80,10 @@ Across all **60/60** tensors in `alphatensor_quantum@3def81a2` (`benchmarks`, `m
 ## Reproducing Locally
 
 ```bash
+# All commands below run from the primal_dual_clifford_t/ directory.
+
 # 1. Verify any of the 6 Lean 4 workspaces with all six paranoid kernels
-cd lean/pdc-dual-parametric-gf2k
-lake exe cache get && lake build && lake comparator --paranoid
+(cd lean/pdc-dual-parametric-gf2k && lake exe cache get && lake build && lake comparator --paranoid)
 
 # 2. Verify all grounded QASM circuits + adversarial negative tests
 #    (python3 -m pip install -r ../requirements.txt; needs numpy, pyzx)
