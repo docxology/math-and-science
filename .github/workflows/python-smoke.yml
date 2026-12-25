@@ -27,7 +27,17 @@ jobs:
         run: |
           python3 exceptional_instanton_symbols/supplementary_checks.py
           python3 f4_instanton_elliptic_complex/supplementary_checks.py
-      - name: Verify recorded digests and relative links
+      - name: Verify recorded digests, quoted counts and relative links
         run: |
           (cd nikolaevskiy_steady_roll_instability && sha256sum -c SHA256SUMS.txt)
+          python3 nikolaevskiy_steady_roll_instability/src/check_quoted_counts.py
           python3 scripts/check_relative_links.py
+      - name: Run QASM grounding tests
+        run: timeout 600 python3 scripts/test_pipeline.py
+        working-directory: primal_dual_clifford_t
+      - name: Run Gaia consistency self-test
+        run: timeout 900 python3 31_verify_paper_consistency.py --self-test
+        working-directory: gaia_dr4_compact_object_binaries
+      - name: Reproduce VarTodd audit
+        run: timeout 300 python3 scripts/audit_all_v_and_prep_gf.py
+        working-directory: primal_dual_clifford_t
