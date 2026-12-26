@@ -1,0 +1,6 @@
+[project]
+name = "math-and-science"
+version = "2026.12.26"
+description = "Research papers, formal proofs, code, and supporting artifacts from Nous Research across mathematics, computer science, and the sciences."
+requires-python = ">=3.11"
+dependencies = []
