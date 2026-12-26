@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "compliance-math-and-science",
+  "description": "Research papers, formal proofs, code, and supporting artifacts from Nous Research across mathematics, computer science, and the sciences.",
+  "version": "2026.12.26",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/compliance-math-and-science",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}

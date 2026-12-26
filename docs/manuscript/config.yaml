@@ -1,0 +1,23 @@
+paper:
+  title: Nous Research — Math and Science
+  version: 2026.12.26
+authors:
+- name: Daniel Ari Friedman
+  orcid: 0000-0001-6232-9096
+  affiliation: Active Inference Institute
+keywords:
+- docxology
+- compliance-math-and-science
+publication:
+  github_repository: "docxology/math-and-science"
+  repository_url: "https://github.com/docxology/math-and-science"
+  release_status: "mirrored collection snapshot 2026-12-26"
+  journal: Public project manuscript
+  visibility: public
+files:
+- 00_abstract.md
+- 01_introduction.md
+- 02_methods.md
+- 03_results.md
+- 04_discussion.md
+- 99_references.md

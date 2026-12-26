@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Nous Research — Math and Science"
+type: software
+authors:
+  - given-names: "Daniel Ari"
+    family-names: "Friedman"
+    affiliation: "Active Inference Institute"
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+repository-code: "https://github.com/docxology/compliance-math-and-science"
+url: "https://github.com/docxology/compliance-math-and-science"
+license: Apache-2.0
+version: "2026.12.26"
+date-released: "2026-12-26"
