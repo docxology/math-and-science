@@ -1,6 +1,14 @@
-[project]
-name = "math-and-science"
-version = "2026.12.26"
-description = "Research papers, formal proofs, code, and supporting artifacts from Nous Research across mathematics, computer science, and the sciences."
-requires-python = ">=3.11"
-dependencies = []
+[tool.ruff]
+line-length = 110
+exclude = [".git", ".venv"]
+
+[tool.ruff.lint]
+select = ["F", "E9"]
+
+[tool.ruff.lint.per-file-ignores]
+# Published result sources are bound by recorded SHA256SUMS / receipts and are
+# not edited by maintenance changes. New code is still gated.
+"nikolaevskiy_steady_roll_instability/src/*.py" = ["F401", "F841"]
+"primal_dual_clifford_t/src/*.py" = ["F401", "F841", "F811"]
+"primal_dual_clifford_t/scripts/*.py" = ["F401", "F841", "F811"]
+"gaia_dr4_compact_object_binaries/*.py" = ["F841"]

@@ -4,40 +4,41 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - name: Install pinned environment
+          cache-dependency-path: requirements-dev.txt
+      - name: Install pinned reproduction and dev environment
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements-dev.txt
       - name: Import analysis dependencies
         run: python -c "import numpy, scipy, emcee, astropy, matplotlib, pyarrow, PIL, pyzx"
-      - name: Compile all Python scripts
+      - name: Compile all Python files
         run: python -m compileall -q .
-      - name: Run stdlib-only exact checkers
+      - name: Ruff correctness gate
+        run: ruff check .
+      - name: Type check test harness and link checker
+        run: mypy --ignore-missing-imports --follow-imports=skip --disallow-untyped-defs tests scripts/check_relative_links.py
+      - name: Relative links and per-result verification with coverage
         run: |
-          python3 exceptional_instanton_symbols/supplementary_checks.py
-          python3 f4_instanton_elliptic_complex/supplementary_checks.py
-      - name: Verify recorded digests, quoted counts and relative links
-        run: |
-          (cd nikolaevskiy_steady_roll_instability && sha256sum -c SHA256SUMS.txt)
-          python3 nikolaevskiy_steady_roll_instability/src/check_quoted_counts.py
           python3 scripts/check_relative_links.py
-      - name: Run QASM grounding tests
-        run: timeout 600 python3 scripts/test_pipeline.py
-        working-directory: primal_dual_clifford_t
-      - name: Run Gaia consistency self-test
-        run: timeout 900 python3 31_verify_paper_consistency.py --self-test
-        working-directory: gaia_dr4_compact_object_binaries
-      - name: Reproduce VarTodd audit
-        run: timeout 300 python3 scripts/audit_all_v_and_prep_gf.py
-        working-directory: primal_dual_clifford_t
+          python3 -m pytest tests/ -q --cov=. --cov-report=term --cov-report=json:coverage.json
+      - name: Retain coverage report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: coverage.json
+          if-no-files-found: error
