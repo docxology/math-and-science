@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate docs/api/index.md for the math-and-science result collection."""
 from __future__ import annotations
-import argparse, re
+import argparse
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "docs" / "api" / "index.md"

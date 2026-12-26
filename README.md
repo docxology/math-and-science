@@ -113,7 +113,7 @@ This repository follows the docxology public-repository standard
 - **Guides:** [`docs/guides/getting-started.md`](docs/guides/getting-started.md) · [`docs/guides/testing.md`](docs/guides/testing.md) · [`docs/guides/manuscript-rendering.md`](docs/guides/manuscript-rendering.md) · [`docs/guides/versioning-and-releases.md`](docs/guides/versioning-and-releases.md)
 - **Manuscript:** [`docs/manuscript/README.md`](docs/manuscript/README.md)
 - **API reference:** [`docs/api/README.md`](docs/api/README.md)
-- **Tests:** `python3 scripts/check_relative_links.py && python3 -m pytest tests/test_repository_standard.py -q` (see [`tests/`](tests/) and CI under [`.github/workflows/`](.github/workflows/))
+- **Tests:** `python3 -m pip install -r requirements-dev.txt && python3 -m pytest tests/ --cov=. --cov-report=json:coverage.json` (per-result verification suite in [`tests/`](tests/), coverage artifact in CI under [`.github/workflows/`](.github/workflows/))
 - **License:** see [`LICENSE`](LICENSE)
 - **Citation:** see [`CITATION.cff`](CITATION.cff) and [`CHANGELOG.md`](CHANGELOG.md)
 

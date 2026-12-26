@@ -11,3 +11,7 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 .DS_Store
+
+.coverage
+coverage.json
+primal_dual_clifford_t/solver/inputs/
