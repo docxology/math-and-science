@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that every relative Markdown link in the repository resolves."""
+"""Check relative link paths in working-tree Markdown, ignoring fragments and rendered output."""
 from __future__ import annotations
 
 import re
@@ -14,7 +14,8 @@ def main() -> int:
     root = Path(__file__).resolve().parent.parent
     broken = []
     for markdown in root.rglob("*.md"):
-        if ".git" in markdown.parts:
+        relative = markdown.relative_to(root)
+        if ".git" in relative.parts or relative.parts[0] == "output":
             continue
         text = markdown.read_text(encoding="utf-8", errors="ignore")
         for match in LINK_RE.finditer(text):
@@ -30,7 +31,7 @@ def main() -> int:
         print("\n".join(broken))
         print(f"{len(broken)} broken relative link(s)")
         return 1
-    print("All relative Markdown links resolve.")
+    print("All checked relative Markdown paths exist.")
     return 0
 
 

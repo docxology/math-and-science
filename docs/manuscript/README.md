@@ -1,6 +1,6 @@
-# Manuscript — compliance-math-and-science
+# Manuscript — math-and-science
 
-Sources for the `compliance-math-and-science` manuscript:
+Sources for the `math-and-science` manuscript:
 
 - `config.yaml` — metadata and ordered `files`
 - `references.bib` — bibliography

@@ -5,7 +5,7 @@ date-based calendar version (``YYYY.MM.DD`` with an optional ``.N`` suffix).
 Every repository must declare one version consistently in:
 
 * ``pyproject.toml`` -> ``[project].version``
-* the package ``__version__`` (``src/<package>/__init__.py``)
+* the package ``__version__`` when the repository ships a package
 * ``CITATION.cff`` -> ``version``
 * ``CHANGELOG.md`` -> newest released heading
 """
@@ -103,6 +103,23 @@ def changelog_versions(root: Path) -> list[str]:
     return versions
 
 
+def _non_package_profile(root: Path) -> bool:
+    """Only an explicit opt-out excludes the missing-package recommendation."""
+    path = root / "compliance_profile.yaml"
+    if not path.is_file():
+        return False
+    try:
+        import yaml
+    except ImportError:
+        return False
+    try:
+        profile = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return False
+    versioning = profile.get("versioning") if isinstance(profile, dict) else None
+    return isinstance(versioning, dict) and versioning.get("package") is False
+
+
 def check_versioning(root: Path, package: str | None = None) -> dict[str, object]:
     """Check version consistency across the repository metadata files."""
     root = Path(root).resolve()
@@ -128,7 +145,7 @@ def check_versioning(root: Path, package: str | None = None) -> dict[str, object
                 f"{pkg_name}.__version__={module_version!r} vs pyproject {recorded!r}",
             )
         )
-    else:
+    elif package is not None or (root / "src").exists() or not _non_package_profile(root):
         checks.append(_check("versioning.package", "recommended", False, "no src/<package>/__init__.py found"))
 
     cited = citation_version(root)

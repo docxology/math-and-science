@@ -1,11 +1,10 @@
 # docxology public-repository standard (v0.1.0)
 
-This document is the normative standard for repositories in the `docxology`
-fleet. It is aligned with `docxology/template` (the manuscript-rendering and
-research-codebase meta-repo) and demonstrated by this repository,
-`docxology/template_docxology_public`. The conformance checker in
-`src/template_docxology_public/compliance.py` and `compliance_profile.yaml`
-implement the machine-checkable subset.
+This collection adapts the `docxology` public-repository standard from
+`docxology/template_docxology_public` and follows `docxology/template` for
+manuscript rendering. The [local checker](../scripts/_docxology_standard/compliance.py)
+uses the [collection profile](../compliance_profile.yaml) to check the
+machine-verifiable requirements.
 
 Requirement words: **MUST** = required (checker failure if absent),
 **SHOULD** = recommended (checker warning if absent).
@@ -27,9 +26,9 @@ Requirement words: **MUST** = required (checker failure if absent),
 | File | Requirement | Purpose |
 | --- | --- | --- |
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
-| `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
+| `LICENSE` | MUST | OSI-approved license (MIT for this fork) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the project version; keeps `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -89,6 +88,7 @@ Additional rules:
   generated.
 - `docs/api/index.md` SHOULD be a complete API reference generated from the
   package (for Python: modules, public functions, signatures, summaries).
+- This collection provides a per-result artifact index in place of package documentation.
 - Generated API docs MUST be reproducible: `scripts/build_api_docs.py --check`
   MUST fail when committed docs differ from generator output. Never hand-edit
   generated API docs.
@@ -112,7 +112,7 @@ Additional rules:
   or calendar versioning (`YYYY.MM.DD` with optional `.N`).
 - The version MUST be consistent across:
   1. `pyproject.toml` → `[project].version`
-  2. package `__version__` (`src/<package>/__init__.py`)
+  2. package `__version__` when applicable (this collection declares `versioning.package: false`)
   3. `CITATION.cff` → `version`
   4. newest released `CHANGELOG.md` heading
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
@@ -175,5 +175,5 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] docs/manuscript/config.yaml valid; sections and references present; no placeholders
 - [ ] scripts: version check, API docs check, manuscript validate/render/check, compliance check
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
-- [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
+- [ ] Version consistent in pyproject, CITATION.cff, CHANGELOG.md and any package
 - [ ] `python scripts/check_compliance.py --root .` passes all required checks

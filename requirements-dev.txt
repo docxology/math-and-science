@@ -1,4 +1,6 @@
 -r requirements.txt
+PyYAML>=6.0
+types-PyYAML>=6.0
 pytest>=8.4
 pytest-cov>=6.0
 ruff>=0.11

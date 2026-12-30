@@ -1,10 +1,13 @@
 # API reference — Math and Science
 
-This directory documents the public API surface of Math and Science.
+[index.md](index.md) lists the paper source, README, Lean tree and Python
+file count for each result directory. It also lists shared verification tools.
 
-- [index.md](index.md) — generated module/function/class index (source: `scripts/build_api_docs.py`)
-- Regenerate with `python scripts/build_api_docs.py --write`
-- Verify freshness with `python scripts/build_api_docs.py --check`
+Choose one mode for `scripts/build_api_docs.py`. Use `--write` to regenerate
+the index or `--check` to compare it with the working tree without writing.
+Both the index and the relative link check exclude the root `output/` directory.
+The link checker tests path existence in working-tree Markdown outside `.git`
+and that output directory. It ignores heading fragments.
 
 ## Source surfaces
 

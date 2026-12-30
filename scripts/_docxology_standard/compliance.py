@@ -47,7 +47,7 @@ def load_profile(root: Path) -> dict[str, object]:
     if path.is_file():
         try:
             loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
-        except yaml.YAMLError:
+        except (UnicodeDecodeError, yaml.YAMLError):
             loaded = None
         if isinstance(loaded, dict):
             profile.update(loaded)

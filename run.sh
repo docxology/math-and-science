@@ -11,7 +11,7 @@ case "$cmd" in
   api-check)  "$PY" scripts/build_api_docs.py --check ;;
   version)    "$PY" scripts/check_versioning.py --root . ;;
   compliance) "$PY" scripts/check_compliance.py --root . ;;
-  test)       python3 scripts/check_relative_links.py && python3 -m pytest tests/test_repository_standard.py -q ;;
+  test)       "$PY" scripts/check_relative_links.py && "$PY" -m pytest tests/ -q ;;
   all)
     "$PY" scripts/check_versioning.py --root .
     "$PY" scripts/build_api_docs.py --check
