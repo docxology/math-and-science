@@ -12,6 +12,7 @@ __pycache__/
 *.synctex.gz
 .DS_Store
 
+/output/
 .coverage
 coverage.json
 primal_dual_clifford_t/solver/inputs/

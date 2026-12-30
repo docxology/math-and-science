@@ -8,7 +8,7 @@ primary_language: python
 repository_kind: fork
 upstream: https://github.com/NousResearch/math-and-science
 fork_note: "Content and papers originate from Nous Research; this docxology mirror adds the public-repository standard surfaces and equivalent verification without rewriting upstream history."
-test_command: "python3 scripts/check_relative_links.py && python3 -m pytest tests/test_repository_standard.py -q"
+test_command: "python3 scripts/check_relative_links.py && python3 -m pytest tests/ -q"
 
 required_files:
   - README.md
@@ -43,7 +43,7 @@ recommended_files:
 
 tests:
   minimum_test_files: 1
-  command: "python3 scripts/check_relative_links.py && python3 -m pytest tests/test_repository_standard.py -q"
+  command: "python3 scripts/check_relative_links.py && python3 -m pytest tests/ -q"
 
 manuscript:
   root: docs/manuscript
@@ -53,11 +53,11 @@ manuscript:
 
 versioning:
   scheme: semver-or-calver
+  package: false  # Result collection with no installable package.
   sources:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
 
 api_docs:
   directory: docs/api

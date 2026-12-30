@@ -457,7 +457,7 @@ Four independent exact-$\Q$ global audits then verified global continuity and cr
 Figure~\ref{fig:hero} reveals why the near-onset strip $r < 0.25$ holds richer bifurcation structure than the $r \ge 0.25$ phase diagram of~\cite[Figure~4]{KonevVyazanitsynKnyazev2026}.
 At $r = 0.25$, real period-doubling ($\sigma = q/2$) instability occurs only for $q \gtrsim 1.07$, while rolls at $q \le 1.07$ destabilize via complex oscillatory Hopf--Bloch modes.
 As $r$ decreases below $0.25$, however, the real period-doubling tongue bends sharply leftward across $q = 1$, reaching down to $q = 0.9375$ and extending along $q = 1$ from $r \approx 0.112$ down to $r \approx 0.0029$ before pinching off into the long-wave Matthews--Cox regime ($r \lesssim 0.0029$).
-Table~\ref{tab:pd-transect} records twelve exact-$\Q$ certified period-doubling point witnesses (with $r_0^{\mathrm{Bloch}} \le 5.2 \times 10^{-15}$) together with six certified extended-regime witnesses outside $[0.9, 1.1] \times [0.25, 4]$ (addressing~\cite[\S 8, Limitation~2]{KonevVyazanitsynKnyazev2026}), three Table~1 checkpoints, and two off-critical $O(t^{5/3})$ checkpoints (all certified by \texttt{src/certify\_point\_witnesses.py} with outward-safe rounding: every lower bound floored, every radius upper bound ceiled).
+Table~\ref{tab:pd-transect} records twelve exact-$\Q$ certified period-doubling point witnesses (with $r_0^{\mathrm{Bloch}} \le 2.1 \times 10^{-9}$) together with six certified extended-regime witnesses outside $[0.9, 1.1] \times [0.25, 4]$ (addressing~\cite[\S 8, Limitation~2]{KonevVyazanitsynKnyazev2026}), three Table~1 checkpoints, and two off-critical $O(t^{5/3})$ checkpoints (all certified by \texttt{src/certify\_point\_witnesses.py} with outward-safe rounding: every lower bound floored, every radius upper bound ceiled).
 
 \begin{table}[t]
 \centering
@@ -472,18 +472,18 @@ Table~\ref{tab:pd-transect} records twelve exact-$\Q$ certified period-doubling 
 \cmidrule(r{1.5em}){1-5} \cmidrule{6-10}
 $q$ & $r$ & $a_1^*$ & $\Lambda^* \ge$ & $r_0^{\mathrm{Bloch}} \le$ & $q$ & $r$ & $\sigma$ & $\RePart(\Lambda^*) \ge$ & Type \\
 \midrule
-$1.00$ & $0.0032$ & $0.33935$ & $0.005290$ & $5.8 \times 10^{-16}$ & $0.70$ & $0.50$ & $0.350$ & $0.400408$ & real PD \\
-$1.00$ & $0.0040$ & $0.37939$ & $0.019486$ & $2.0 \times 10^{-15}$ & $0.80$ & $0.50$ & $0.400$ & $0.414552$ & complex \\
-$1.00$ & $0.0050$ & $0.42415$ & $0.034621$ & $5.2 \times 10^{-15}$ & $1.20$ & $1.00$ & $0.105$ & $0.130529$ & complex \\
-$1.00$ & $0.0100$ & $0.59968$ & $0.086553$ & $3.4 \times 10^{-16}$ & $1.30$ & $1.00$ & $0.650$ & $2.267957$ & real PD \\
-$1.00$ & $0.0200$ & $0.84763$ & $0.139649$ & $7.1 \times 10^{-16}$ & $1.00$ & $6.00$ & $0.500$ & $6.887349$ & complex \\
-$1.00$ & $0.0400$ & $1.19746$ & $0.172030$ & $8.8 \times 10^{-16}$ & $1.00$ & $8.00$ & $0.500$ & $14.666068$ & real PD \\
-$1.00$ & $0.0500$ & $1.33808$ & $0.169539$ & $1.1 \times 10^{-15}$ & \multicolumn{5}{l}{\emph{Table~1 audit checkpoints at $q = 1$:}} \\
-$1.00$ & $0.0800$ & $1.68985$ & $0.115875$ & $5.4 \times 10^{-16}$ & $1.00$ & $0.25$ & $0.1375$ & $0.129280$ & complex \\
-$1.00$ & $0.1050$ & $1.93338$ & $0.026635$ & $1.8 \times 10^{-15}$ & $1.00$ & $1.00$ & $0.2875$ & $0.595374$ & complex \\
-$0.95$ & $0.0350$ & $0.78982$ & $0.052005$ & $1.6 \times 10^{-15}$ & $1.00$ & $4.00$ & $0.5000$ & $4.489324$ & complex \\
-$1.05$ & $0.0750$ & $1.81295$ & $0.347973$ & $2.2 \times 10^{-15}$ & \multicolumn{5}{l}{\emph{Off-critical $O(t^{5/3})$ checkpoints ($\delta = 10^{-3},\; \mu := \delta^2 + \varepsilon^2 = 2 \times 10^{-6}$):}} \\
-$1.10$ & $0.1400$ & $2.60413$ & $0.594548$ & $3.7 \times 10^{-15}$ & $1.001$ & $5.004 \times 10^{-6}$ & $0.0035$ & $0.000156$ & real ($\ge 78.21\mu$) \\
+$1.00$ & $0.0032$ & $0.33935$ & $0.005290$ & $3.5 \times 10^{-10}$ & $0.70$ & $0.50$ & $0.350$ & $0.400408$ & real PD \\
+$1.00$ & $0.0040$ & $0.37939$ & $0.019486$ & $5.8 \times 10^{-10}$ & $0.80$ & $0.50$ & $0.400$ & $0.414552$ & complex \\
+$1.00$ & $0.0050$ & $0.42415$ & $0.034621$ & $3.0 \times 10^{-10}$ & $1.20$ & $1.00$ & $0.105$ & $0.130529$ & complex \\
+$1.00$ & $0.0100$ & $0.59968$ & $0.086553$ & $1.1 \times 10^{-9}$ & $1.30$ & $1.00$ & $0.650$ & $2.267957$ & real PD \\
+$1.00$ & $0.0200$ & $0.84763$ & $0.139649$ & $7.0 \times 10^{-10}$ & $1.00$ & $6.00$ & $0.500$ & $6.887349$ & complex \\
+$1.00$ & $0.0400$ & $1.19746$ & $0.172030$ & $1.1 \times 10^{-9}$ & $1.00$ & $8.00$ & $0.500$ & $14.666066$ & real PD \\
+$1.00$ & $0.0500$ & $1.33808$ & $0.169539$ & $5.3 \times 10^{-10}$ & \multicolumn{5}{l}{\emph{Table~1 audit checkpoints at $q = 1$:}} \\
+$1.00$ & $0.0800$ & $1.68985$ & $0.115875$ & $2.1 \times 10^{-9}$ & $1.00$ & $0.25$ & $0.1375$ & $0.129280$ & complex \\
+$1.00$ & $0.1050$ & $1.93338$ & $0.026635$ & $2.2 \times 10^{-10}$ & $1.00$ & $1.00$ & $0.2875$ & $0.595374$ & complex \\
+$0.95$ & $0.0350$ & $0.78982$ & $0.052005$ & $1.1 \times 10^{-9}$ & $1.00$ & $4.00$ & $0.5000$ & $4.489324$ & complex \\
+$1.05$ & $0.0750$ & $1.81295$ & $0.347973$ & $1.3 \times 10^{-9}$ & \multicolumn{5}{l}{\emph{Off-critical $O(t^{5/3})$ checkpoints ($\delta = 10^{-3},\; \mu := \delta^2 + \varepsilon^2 = 2 \times 10^{-6}$):}} \\
+$1.10$ & $0.1400$ & $2.60413$ & $0.594548$ & $1.9 \times 10^{-9}$ & $1.001$ & $5.004 \times 10^{-6}$ & $0.0035$ & $0.000156$ & real ($\ge 78.21\mu$) \\
 \multicolumn{5}{c}{} & $0.999$ & $4.996 \times 10^{-6}$ & $0.0014$ & $0.000045$ & cpx ($\ge 22.66\mu$) \\
 \bottomrule
 \end{tabular}}
@@ -538,15 +538,15 @@ The frozen Lean specification, verified proof entry point, exact-$\Q$ verifiers,
 \texttt{lean/src/Lemmas/SchurIVT.lean} & \texttt{f4eb326363bdd47ed64cf05193c5723ecdd45375b33bc88f297569996db240a8} \\
 \texttt{lean/src/Lemmas/CubicRH.lean} & \texttt{f52ca74d8a31d3aaff8c99a6ddb629f9992887893d26403f044bf7515c962fc3} \\
 \texttt{lean/src/Lemmas/Asymptotics.lean} & \texttt{c99b985edc698df46983ad6e5518c139d4e763e2f294c5f94aa78894f9ada865} \\
-\texttt{src/part1\_exact\_q\_proof.py} & \texttt{6fbd3b842c77edabee83a991bcd69bb58fb6de27d108fb3715730c8747f2392f} \\
+\texttt{src/part1\_exact\_q\_proof.py} & \texttt{6ff9642e1194940780279fc28e5ebbab6aa6487c7e9bb351cc96f21249080e6a} \\
 \texttt{src/part2\_affine\_verifier.py} & \texttt{99da1f810a0571c08c2966c318e5cb6791c5e6f706194902bead0130d0e4dd55} \\
 \texttt{src/part2\_affine\_cover.py} & \texttt{27f6fe2a0f52f1c49e50ded9b8b7d28ea5af80f44a202a22d48ebcdcfa718a56} \\
-\texttt{src/part2\_run\_full\_cover.py} & \texttt{81bab3449e64135eb62950536276e4cb663f97eadf277a591c65b199abcc6f9b} \\
-\texttt{src/certify\_point\_witnesses.py} & \texttt{eabe8d3fcdf871f4ed6d6a7a1da44d5b49db893b7fa2074a69feae21ba3b3a3f} \\
-\texttt{data/part1\_certificate.json} & \texttt{abc5033b4d208548fbe73ba64557e0651555ae10fd7e9eb1852fa284fb30584d} \\
-\texttt{data/part2\_certificate.json} & \texttt{5c15d30a3e20e75bc02ff08538f0d0207cb5560077f5accdf1a9b7371cd68047} \\
-\texttt{data/point\_witnesses\_certificate.json} & \texttt{22bd384bf266d9945b13891932bae2d0ab735d49be67c3450e1252aacc755233} \\
-\texttt{data/pd\_bubble\_transect.json} & \texttt{04c24ff90bf0445592d5fd9fac9b67b74cab6af7145131839ad6cb852cd92c78} \\
+\texttt{src/part2\_run\_full\_cover.py} & \texttt{6720350983176920b9f55e73fce5fec80d119887c15e6f7b4aa9a07da4b618f9} \\
+\texttt{src/certify\_point\_witnesses.py} & \texttt{486a85fea7ba09d6fbcc7cbe1a7fe5ea4fc6aed1a6bf56eafcc53c1e8573c97f} \\
+\texttt{data/part1\_certificate.json} & \texttt{6df5e6ec5082078224f1f6a9c4a25e8657feb5bd3f3106a3abeda08b2222adba} \\
+\texttt{data/part2\_certificate.json} & \texttt{46b8be002c30536c703600c8f5a103ea0db86de6e1f3f4ae04df8cc001c3db18} \\
+\texttt{data/point\_witnesses\_certificate.json} & \texttt{464d12fb1c6c20da541b432ad15a571890ca1b2fafc8312874b0ece4d187ae69} \\
+\texttt{data/pd\_bubble\_transect.json} & \texttt{281a17a444a1bf51f1e45faafbc7660ddd6a815e0c2ea713cded8452f7aa0d7a} \\
 \bottomrule
 \end{tabular}}
 \end{center}

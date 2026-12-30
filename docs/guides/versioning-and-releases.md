@@ -1,8 +1,8 @@
 # Versioning and releases
 
-The current version is `2026.12.26`. It is aligned across `pyproject.toml`
-(or the declared equivalent manifest), the package version, `CITATION.cff`,
-and the newest released heading in `CHANGELOG.md`.
+This collection has no installable package. Use `[project].version` in
+`pyproject.toml` (currently `2026.12.26`) for `CITATION.cff`, `codemeta.json`,
+`docs/manuscript/config.yaml` and the newest released heading in `CHANGELOG.md`.
 
 Before release: run the checks in [../verification.md](../verification.md), add
 or update release notes under `docs/releases/`, and tag only with maintainer

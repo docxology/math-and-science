@@ -1,4 +1,4 @@
-# Documentation — compliance-math-and-science
+# Documentation — math-and-science
 
 Research papers, formal proofs, code, and supporting artifacts from Nous Research across mathematics, computer science, and the sciences.
 
